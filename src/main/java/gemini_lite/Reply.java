@@ -15,7 +15,7 @@ public class Reply {
     }
 
     public void send (OutputStream out) throws IOException {
-        String header = status + " " + message + "\r\n";
+        String header = status + " " + typeOfData + "\r\n";
         out.write(header.getBytes());
         if (body != null) {
             out.write(body.getBytes());
