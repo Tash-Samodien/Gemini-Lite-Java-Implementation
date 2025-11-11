@@ -1,13 +1,11 @@
 package gemini_lite;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.ServerSocket;
-import java.net.Socket;
 
 public class Server {
     private int port;
-    private Engine engine = new Engine();
+    private ServerEngine engine = new ServerEngine();
 
     public Server(int port) {
         this.port = port;
@@ -21,12 +19,5 @@ public class Server {
                 engine.handleConnection(socket);
             }
         }
-    }
-
-
-
-    public static void main(String[] args) throws IOException {
-
-        new Server(1958).run();
     }
 }

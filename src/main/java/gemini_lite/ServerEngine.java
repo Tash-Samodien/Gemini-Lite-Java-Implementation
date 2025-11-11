@@ -3,7 +3,7 @@ package gemini_lite;
 import java.io.IOException;
 import java.net.Socket;
 
-public class Engine {
+public class ServerEngine {
 
     public void handleConnection(Socket socket) throws IOException {
         try {
