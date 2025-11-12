@@ -23,15 +23,15 @@ public class Request {
 
     public static Request parse(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
-        int c;
+        int prev = -1, c;
         while ((c = in.read()) != -1) {
-            if (c == '\n') {
+            if (prev == '\r' && c == '\n') {
                 break;
             }
             if (c != '\r') {
-                break;
+                sb.append((char) c);
             }
-            sb.append((char) c);
+            prev = c;
         }
         return new Request(sb.toString());
     }
