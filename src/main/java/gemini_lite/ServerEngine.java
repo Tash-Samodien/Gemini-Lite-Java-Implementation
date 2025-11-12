@@ -4,7 +4,13 @@ import java.io.IOException;
 import java.net.Socket;
 
 public class ServerEngine {
+// The ServerEngine acts as a middleman of sorts between the client and the server and the clientEngine
+// -- It's main job is to process the requests recieved from the client and send replies
 
+    //Client                     Server
+//--------                   --------
+//OutputStream  ──----──>  InputStream
+//InputStream   <──---──  OutputStream
     public void handleConnection(Socket socket) throws IOException {
         try {
             Request req = Request.parse(socket.getInputStream());
