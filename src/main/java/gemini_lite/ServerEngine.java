@@ -29,7 +29,7 @@ public class ServerEngine {
 //50	Permanent failure
 //59	Bad request / protocol error
 
-            Reply rep = new Reply(20, "text/plain", content +"\r\n");
+            Reply rep = new Reply(20, "text/gemini", content +"\r\n");
             rep.send(socket.getOutputStream());
         } finally {
             socket.close();
