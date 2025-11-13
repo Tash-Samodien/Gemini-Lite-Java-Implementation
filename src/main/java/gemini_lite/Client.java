@@ -13,6 +13,7 @@ public class Client {
         int index = url.indexOf(cut);
         String result = url.substring(cut.length()+ index);
         System.out.println(result);
+        //needs to be a check if that final / is even there if its not then give me some sort of error
         String cut2 = "/";
         int index2 = result.indexOf(cut2)+1;
         hostname = result.substring(0, index2 - cut2.length());

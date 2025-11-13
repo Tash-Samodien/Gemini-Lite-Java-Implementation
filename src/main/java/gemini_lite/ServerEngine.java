@@ -23,12 +23,13 @@ public class ServerEngine {
 
             String content = readFile(targetFile);
 // 10	Input required
-//20	Success
+
 //30	Redirect
 //40	Temporary failure
 //50	Permanent failure
 //59	Bad request / protocol error
 
+//20	Success
             Reply rep = new Reply(20, "text/gemini", content);
             rep.send(socket.getOutputStream());
         } finally {
@@ -48,7 +49,7 @@ public class ServerEngine {
         System.out.println(result2);
         return "/"+ result2;
     }
-
+//We need to be able to say the file doesnt exist and or that the folder path doesnt exist.
     private String readFile(File f) throws IOException {
         StringBuilder sb = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(new FileReader(f))) {
