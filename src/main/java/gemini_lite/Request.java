@@ -17,13 +17,14 @@ public class Request {
 
     public void send(OutputStream out) throws IOException {
         String line = url + "\r\n";
-        out.write(line.getBytes(StandardCharsets.UTF_8));
+        out.write(line.getBytes());
         out.flush();
     }
 
     public static Request parse(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
-        int prev = -1, c;
+        int prev = -1;
+        int c;
         while ((c = in.read()) != -1) {
             if (prev == '\r' && c == '\n') {
                 break;

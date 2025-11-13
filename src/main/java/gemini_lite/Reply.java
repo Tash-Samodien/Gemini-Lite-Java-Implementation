@@ -30,7 +30,8 @@ public class Reply {
 
     public static Reply parse(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
-        int prev = -1, c;
+        int prev = -1;
+        int c;
         while ((c = in.read()) != -1) {
             if (prev == '\r' && c == '\n') {
                 break;
