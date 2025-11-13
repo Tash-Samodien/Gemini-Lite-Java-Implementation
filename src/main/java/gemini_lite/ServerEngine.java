@@ -54,8 +54,9 @@ public class ServerEngine {
         try (BufferedReader reader = new BufferedReader(new FileReader(f))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                sb.append(line).append("\n");
+                sb.append(line);
             }
+
         }
         return sb.toString();
     }
