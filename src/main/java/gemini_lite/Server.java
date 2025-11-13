@@ -12,7 +12,7 @@ public class Server {
     }
 // /tmp/docroot/files
     //INPUT ===== java -cp target/bcs2110-2025.jar gemini_lite.Server <directory> [<port>]
-public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException {
         if (args.length ==1) {
             String directory = args[0];
             int port = 1958;
@@ -25,7 +25,7 @@ public static void main(String[] args) throws IOException {
         }
 }
 
-public static void run(String directory, int port) throws IOException {
+    public static void run(String directory, int port) throws IOException {
         try (final var server = new ServerSocket(port)) {
             System.err.println("Listening on port " + port);
             while (true) {

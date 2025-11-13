@@ -1,6 +1,6 @@
 package gemini_lite;
 
-import java.io.IOException;
+import java.io.*;
 import java.net.Socket;
 
 public class ServerEngine {
@@ -15,6 +15,13 @@ public class ServerEngine {
         try {
             Request req = Request.parse(socket.getInputStream());
             System.out.println("Request recieved " + req.getUrl());
+
+            String path = getPathFromUrl(req.getUrl());
+
+            File docRoot = new File(directory).getCanonicalFile();
+            File targetFile = new File(docRoot, path).getCanonicalFile();
+
+            String content = readFile(targetFile);
 // 10	Input required
 //20	Success
 //30	Redirect
@@ -22,10 +29,35 @@ public class ServerEngine {
 //50	Permanent failure
 //59	Bad request / protocol error
 
-            Reply rep = new Reply(20, "text/plain", "Hello World\r\n");
+            Reply rep = new Reply(20, "text/plain", content +"\r\n");
             rep.send(socket.getOutputStream());
         } finally {
             socket.close();
         }
     }
+    //NOTE TO SELF : I should make these string cutters better and reused code like parsers into actual helper classes
+    public String getPathFromUrl(String url) {
+        String cut = "gemini-lite://";
+
+        int index = url.indexOf(cut);
+        String result = url.substring(cut.length()+ index);
+        System.out.println(result);
+        String cut2 = "/";
+        int index2 = result.indexOf(cut2);
+        String result2 = result.substring(index2+ cut2.length());
+        System.out.println(result2);
+        return "/"+ result2;
+    }
+
+    private String readFile(File f) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = new BufferedReader(new FileReader(f))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line).append("\n");
+            }
+        }
+        return sb.toString();
+    }
+
 }
