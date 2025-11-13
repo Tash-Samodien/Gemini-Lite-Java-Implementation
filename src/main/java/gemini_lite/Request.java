@@ -4,7 +4,6 @@ package gemini_lite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 
 public class Request {
     private final String url;

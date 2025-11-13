@@ -9,9 +9,9 @@ public class ServerEngine {
 
     //Client                     Server
 //--------                   --------
-//OutputStream  ──----──>  InputStream
-//InputStream   <──---──  OutputStream
-    public void handleConnection(Socket socket) throws IOException {
+//OutputStream goes to   InputStrema
+//InputStream  goest to   OutputStream
+    public void handleConnection(Socket socket, String directory) throws IOException {
         try {
             Request req = Request.parse(socket.getInputStream());
             System.out.println("Request recieved " + req.getUrl());

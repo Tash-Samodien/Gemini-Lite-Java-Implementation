@@ -5,9 +5,9 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 public class Reply {
-    private final int status;
-    private final String typeOfData;
-    private final String body;
+    private int status;
+    private String typeOfData;
+    private String body;
 
     public Reply(int status, String typeOfData, String body) {
         this.status = status;

@@ -13,17 +13,24 @@ public class Server {
 // /tmp/docroot/files
     //INPUT ===== java -cp target/bcs2110-2025.jar gemini_lite.Server <directory> [<port>]
 public static void main(String[] args) throws IOException {
-    String directory = args[0];
-    String port = args[1];
-    run(directory, port);
+        if (args.length ==1) {
+            String directory = args[0];
+            int port = 1958;
+            run(directory, port);
+        }
+        else if (args.length == 2) {
+            String directory = args[0];
+            int port = Integer.parseInt(args[1]);
+            run(directory, port);
+        }
 }
 
-public static void run(String directory, String port) throws IOException {
-        try (final var server = new ServerSocket(Integer.parseInt(port))) {
+public static void run(String directory, int port) throws IOException {
+        try (final var server = new ServerSocket(port)) {
             System.err.println("Listening on port " + port);
             while (true) {
                 final var socket = server.accept();
-                engine.handleConnection(socket);
+                engine.handleConnection(socket, directory);
             }
         }
     }
