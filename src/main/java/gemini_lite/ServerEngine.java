@@ -49,7 +49,7 @@ public class ServerEngine {
         System.out.println(result2);
         return "/"+ result2;
     }
-//We need to be able to say the file doesnt exist and or that the folder path doesnt exist.
+//We need to be able to say the file doesn't exist and or that the folder path doesnt exist.
     private String readFile(File f) throws IOException {
         StringBuilder sb = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(new FileReader(f))) {
