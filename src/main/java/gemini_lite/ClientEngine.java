@@ -20,7 +20,6 @@ public class ClientEngine {
             Reply rep = Reply.parse(in);
             System.out.println(rep.getStatus() + " " + rep.getTypeOfData());
             System.out.println(rep.getBody());
-
         }
 
     }
